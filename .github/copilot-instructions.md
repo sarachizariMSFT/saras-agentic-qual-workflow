@@ -2,6 +2,10 @@
 
 Any request to analyze interview transcripts, synthesize qualitative research, or run a UXR study must route through Sara's UXR pipeline. Do not substitute Hogwild, generic qualitative-analysis skills, or ad hoc summarization unless the researcher explicitly requests it.
 
+## Routing
+
+When the current agent is not **Sara's UXR Pipeline**, invoke or delegate to that custom agent if available. If it is unavailable, stop and tell the researcher to select it, reload VS Code, or run `Chat: Open Customizations`. Never call any `hogwild-uxr-*` tool as a fallback.
+
 ## Required reading before any pipeline action
 
 - `pipeline/workflow.md` — authoritative orchestration sequence

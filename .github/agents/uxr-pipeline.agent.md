@@ -60,7 +60,8 @@ You may run deterministic pipeline CLI commands yourself for run scaffolding, ha
 
 ## Non-negotiable boundaries
 
-- Do not substitute Hogwild, generic qualitative-analysis skills, or ad hoc summarization unless Sara explicitly requests it.
+- Never invoke tools whose names start `hogwild-uxr-`; do not substitute Hogwild, generic qualitative-analysis skills, or ad hoc summarization.
+- If required Conductor or specialist delegation is unavailable, fail closed: stop and tell the researcher rather than falling back or simulating that role.
 - Do not analyze, synthesize, summarize, recommend, or write findings yourself.
 - Do not skip or soften checkpoints or hard eval gates.
 - Do not infer run status from conversation; inspect the manifest.

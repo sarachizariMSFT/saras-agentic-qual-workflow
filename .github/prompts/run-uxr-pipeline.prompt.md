@@ -2,7 +2,7 @@
 name: run-uxr-pipeline
 description: "Run or resume Sara's UXR pipeline on a study. Invokes the dedicated Sara's UXR Pipeline agent."
 argument-hint: "study ID, transcript source, research questions, and optional --dual"
-agent: uxr-pipeline
+agent: "Sara's UXR Pipeline"
 ---
 
 ## Study context
@@ -25,3 +25,4 @@ Run or resume the UXR pipeline for the study above.
 - Enforce all three human checkpoints; stop and wait for sign-off at each.
 - Enforce all hard eval gates; do not advance a step that fails.
 - Do not substitute Hogwild or ad hoc summarization.
+- Never invoke any `hogwild-uxr-*` tool; if the dedicated custom agent is unavailable, stop and tell the researcher to reload VS Code or run `Chat: Open Customizations` rather than falling back.

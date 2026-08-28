@@ -640,6 +640,8 @@ node lib/server.mjs --port 4173
 
 Select the **Sara's UXR Pipeline** agent in Copilot Chat and ask **"Run the UXR pipeline on study `<id>`,"** or run `/run-uxr-pipeline`.
 
+After adding or updating customizations, reload the VS Code window or run `Chat: Open Customizations`; the slash command should show and use **Sara's UXR Pipeline**, so stop if it does not.
+
 The Conductor drives intake interactively, spawns the specialists per [`workflow.md`](pipeline/workflow.md), gates with QA/Evals, stops at the three human checkpoints, and produces dashboards. See [`workflow.md`](pipeline/workflow.md) for the exact orchestration and [`loop.md`](pipeline/loop.md) for the learning loop.
 
 For a visual walkthrough of every component and decision, open [`pipeline/docs/pipeline-explained.html`](pipeline/docs/pipeline-explained.html) in a browser.
