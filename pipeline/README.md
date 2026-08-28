@@ -58,7 +58,7 @@ Intake (+ Privacy: assign opaque codes P01/P02…, redact transcripts; Provenanc
                                                                         └▶ Retrospective ceremony ─▶ learning loop
 ```
 
-Run this whole flow **twice** (opus-4.8, gpt-5.5), then `compare.mjs` produces the model diff.
+The primary model (`run.primaryModel` in `config.json`, currently `opus-4.8`) runs by default. To compare models, set `run.dualModel: true` in config or invoke the Conductor with `--dual`; that runs a second pass on `gpt-5.5` and produces a model diff with `compare.mjs`.
 
 ### Speed mode for Phase 3 (`--fast`)
 
@@ -206,7 +206,7 @@ node lib/server.mjs --port 4173                            # live dashboard (reb
 
 ## How to run it with the agents
 
-Ask Squad: **"Run the UXR pipeline on study `<id>` with both models."** The Conductor drives intake
+Select the **Sara's UXR Pipeline** agent in Copilot Chat and ask **"Run the UXR pipeline on study `<id>`,"** or run `/run-uxr-pipeline`. The Conductor drives intake
 (interactively), spawns the specialists per `workflow.md`, gates with QA/Evals, stops at the three
 human checkpoints, and produces dashboards. Add `--fast` when you want faster Phase 3 scheduling.
 See `workflow.md` for the exact orchestration and

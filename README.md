@@ -8,7 +8,7 @@
 
 ## TL;DR
 
-You hand the pipeline your research goals, hypotheses, and Marvin transcripts. A team of AI specialists reads the transcripts **directly** — one hunts behaviors, one pain points, one papercuts, one powerful moments, one quotes, one design fixes. A red-team agent tries to break every finding before a synthesizer weaves the survivors into themes. Automated gates check that every claim traces to an **exact, timestamped, video-clipped quote**, that nobody's real name leaked, and that we didn't overclaim from a thin sample. You approve at three checkpoints via an HTML dashboard. The whole thing runs twice — once on **Opus 4.8**, once on **GPT-5.5** — and we diff the two. Every correction feeds a **learning loop** that permanently improves the agents. Nothing grinds forever: every loop stops at 10 and asks a human.
+You hand the pipeline your research goals, hypotheses, and Marvin transcripts. A team of AI specialists reads the transcripts **directly** — one hunts behaviors, one pain points, one papercuts, one powerful moments, one quotes, one design fixes. A red-team agent tries to break every finding before a synthesizer weaves the survivors into themes. Automated gates check that every claim traces to an **exact, timestamped, video-clipped quote**, that nobody's real name leaked, and that we didn't overclaim from a thin sample. You approve at three checkpoints via an HTML dashboard. By default the pipeline runs on **Opus 4.8**. Add `--dual` (or set `run.dualModel: true` in `pipeline/config.json`) to run a second pass on GPT-5.5 and diff the two. Every correction feeds a **learning loop** that permanently improves the agents. Nothing grinds forever: every loop stops at 10 and asks a human.
 
 ---
 
@@ -124,7 +124,7 @@ The design goal: enough agents that each has a single sharp job; not so many tha
 
 | Agent | Job | Why it's separate |
 |---|---|---|
-| **Conductor** | Routes work, enforces gates, records status, owns the analysis plan, runs both models. | Someone has to own the run and the checkpoints. Keeping orchestration out of the analysts keeps them focused on their one job. |
+| **Conductor** | Routes work, enforces gates, records status, owns the analysis plan, runs the primary model; optionally runs a second model for cross-model comparison (`--dual`). | Someone has to own the run and the checkpoints. Keeping orchestration out of the analysts keeps them focused on their one job. |
 | **Privacy** | Assigns opaque codes (P01, P02…), redacts transcripts, blocks name/company leaks, scans every run artifact. | De-identification is a safety function, not an analysis one — it must gate independently and fail closed. |
 
 ### Preparation and Grounding *(sequential)*
@@ -227,7 +227,7 @@ The single biggest orchestration decision was which agents run at once and which
 
 > **Why not just run everything in parallel?** Because correctness depends on order. Synthesis over unchallenged findings would bake in weak claims; verifying evidence before synthesis picks survivors would waste effort clipping quotes we're about to drop. The hybrid gets parallel speed where it's safe and sequential rigor where it's required.
 
-There's a third axis of parallelism: the whole pipeline runs **twice**. Everything above executes once on Opus 4.8 and once on GPT-5.5 — a meta-parallel across models that we diff afterward.
+There's an optional third axis: when `--dual` is set (or `run.dualModel: true` in `pipeline/config.json`), the whole pipeline runs a second time on GPT-5.5. `compare.mjs` diffs the two runs. This is off by default — a single Opus 4.8 run is the standard path.
 
 ---
 
@@ -397,7 +397,7 @@ Triage each flag: `acknowledged`, `dismissed`, or `fixed` with a note. **Your de
 
 ## 13. Dual-Model Comparison
 
-The exact same pipeline runs twice: once on **Opus 4.8**, once on **GPT-5.5** — identical prompts, skills, and inputs. Then [`compare.mjs`](pipeline/lib/compare.mjs) diffs them.
+When enabled (`--dual` or `run.dualModel: true` in `pipeline/config.json`), the exact same pipeline runs a second time: once on **Opus 4.8**, once on **GPT-5.5** — identical prompts, skills, and inputs. Then [`compare.mjs`](pipeline/lib/compare.mjs) diffs them.
 
 ```
 Same study inputs (identical sha256 hashes)
@@ -624,7 +624,7 @@ node lib/risk.mjs scan studies/acme-checkout opus-4.8
 # Build HTML dashboards for all checkpoints
 node lib/dashboard.mjs studies/acme-checkout
 
-# Repeat for gpt-5.5, then diff the two models
+# Optional dual-model pass (requires run.dualModel:true or --dual)
 node lib/compare.mjs studies/acme-checkout
 
 # Final PII leak scan over every run artifact
@@ -638,7 +638,7 @@ node lib/server.mjs --port 4173
 
 ## 21. Running With the Agents
 
-Ask Squad: **"Run the UXR pipeline on study `<id>` with both models."**
+Select the **Sara's UXR Pipeline** agent in Copilot Chat and ask **"Run the UXR pipeline on study `<id>`,"** or run `/run-uxr-pipeline`.
 
 The Conductor drives intake interactively, spawns the specialists per [`workflow.md`](pipeline/workflow.md), gates with QA/Evals, stops at the three human checkpoints, and produces dashboards. See [`workflow.md`](pipeline/workflow.md) for the exact orchestration and [`loop.md`](pipeline/loop.md) for the learning loop.
 
